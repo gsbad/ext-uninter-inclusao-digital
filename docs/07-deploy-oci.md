@@ -33,3 +33,9 @@ O script leva para a VM a imagem que o CI construiu para aquele commit. O deploy
 
 `/admin` exige login, porque mostra nome, telefone e respostas dos participantes. O perfil `prod` não sobe sem
 `ADMIN_PASSWORD`. O fluxo da oficina continua aberto: o participante não tem senha.
+
+## Dados de demonstração
+
+`deploy/demo/criar.sql` põe 20 participantes **fictícios** no painel, marcados pelo telefone `(61) 90000-00xx`.
+`deploy/demo/remover.sql` apaga só eles. Rodar com `psql` dentro do container `inclusao-digital-db`. Não são
+resultados da atividade e não devem ser apresentados como tal.
