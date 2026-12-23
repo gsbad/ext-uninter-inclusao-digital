@@ -152,7 +152,7 @@ Além dos testes unitários, roda também o teste de integração de ponta a pon
 
 A aplicação roda numa VM da OCI (Oracle Cloud), com PostgreSQL persistente:
 
-**🔗 https://gustavosa.dev/lab/inclusao-digital/**
+**🔗 https://gustavosa.dev/uninter/atvext2-inclusao-digital/**
 
 O painel do facilitador (`/admin`) exige login, porque mostra dados dos participantes. O CI testa cada mudança contra
 um PostgreSQL real e constrói a imagem; a publicação é feita com `sh/deploy-oci.sh`. Detalhes em
@@ -177,7 +177,7 @@ Pessoas idosas participantes das oficinas de inclusão digital.
 
 ## Status
 
-✅ MVP completo e em produção na OCI: https://gustavosa.dev/lab/inclusao-digital/
+✅ MVP completo e em produção na OCI: https://gustavosa.dev/uninter/atvext2-inclusao-digital/
 
 ---
 

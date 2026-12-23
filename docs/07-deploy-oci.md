@@ -1,6 +1,6 @@
 # Deploy na OCI
 
-**Endereço:** https://gustavosa.dev/lab/inclusao-digital/
+**Endereço:** https://gustavosa.dev/uninter/atvext2-inclusao-digital/
 
 Até dezembro de 2026 a aplicação ficava no plano gratuito do Render, que hibernava o serviço e apagava o banco depois
 de cerca de 30 dias. Agora ela roda numa VM da OCI, com banco persistente e sem hibernação.
@@ -9,7 +9,7 @@ de cerca de 30 dias. Agora ela roda numa VM da OCI, com banco persistente e sem 
 
 Navegador → Load Balancer da OCI (TLS) → Caddy da `oci-lab-vm-1` → contêiner da aplicação → PostgreSQL
 
-- A aplicação atende sob `/lab/inclusao-digital` (`CONTEXT_PATH`).
+- A aplicação atende sob `/uninter/atvext2-inclusao-digital` (`CONTEXT_PATH`).
 - O banco não publica porta; só a aplicação o alcança, e os dados ficam num volume do Docker.
 - A VM tem 1 GB e é dividida com outro projeto, por isso os limites em `deploy/oci-lab-vm-1/compose.yaml`.
 

@@ -26,6 +26,6 @@ ssh "${opts[@]}" "$VM" "set -e; umask 077; cd ~/inclusao-digital
   sed -i '/^IMAGE_TAG=/d' .env; echo IMAGE_TAG=$SHA >> .env
   gunzip -c image.tar.gz | sudo docker load; rm image.tar.gz
   sudo docker compose up -d
-  for i in \$(seq 60); do curl -fs -o /dev/null http://127.0.0.1:8091/lab/inclusao-digital/ && break; sleep 3; done
-  curl -s -o /dev/null -w 'VM: %{http_code}\n' http://127.0.0.1:8091/lab/inclusao-digital/
+  for i in \$(seq 60); do curl -fs -o /dev/null http://127.0.0.1:8091/uninter/atvext2-inclusao-digital/ && break; sleep 3; done
+  curl -s -o /dev/null -w 'VM: %{http_code}\n' http://127.0.0.1:8091/uninter/atvext2-inclusao-digital/
   sudo docker images inclusao-digital --format '{{.Tag}}' | grep -v $SHA | xargs -r -I{} sudo docker rmi inclusao-digital:{}"

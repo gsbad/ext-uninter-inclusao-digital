@@ -14,6 +14,6 @@ O desenvolvimento do projeto seguiu práticas reconhecidas de Engenharia de Soft
 
 Todo o código-fonte do projeto encontra-se disponível publicamente neste repositório, incluindo o histórico completo de desenvolvimento. Isso permite acompanhar toda a evolução da aplicação, desde o planejamento inicial até a implementação final, por meio do Git Log.
 
-**Aplicação publicada:** https://gustavosa.dev/lab/inclusao-digital/
+**Aplicação publicada:** https://gustavosa.dev/uninter/atvext2-inclusao-digital/
 
 A aplicação está implantada na Oracle Cloud Infrastructure (OCI), em contêineres Docker, com banco de dados PostgreSQL persistente e acesso por HTTPS. O painel do facilitador é protegido por autenticação, uma vez que reúne dados pessoais dos participantes. A cada alteração, um processo de integração contínua no GitHub Actions executa os testes automatizados, inclusive o fluxo completo contra um banco PostgreSQL real, e constrói a imagem que é publicada.

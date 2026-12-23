@@ -16,7 +16,7 @@ metadata:
     # daquele repositório.
     gustavosa.dev/public: "true"
   links:
-    - url: https://gustavosa.dev/lab/inclusao-digital/
+    - url: https://gustavosa.dev/uninter/atvext2-inclusao-digital/
       title: Aplicação
   tags:
     - java
