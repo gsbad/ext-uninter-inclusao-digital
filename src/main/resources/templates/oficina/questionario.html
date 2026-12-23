@@ -5,7 +5,9 @@
     <title>Questionário Inicial - Inclusão Digital</title>
 </head>
 <body>
-<main class="container app-narrow py-4">
+<main class="container cena py-4">
+    <img th:replace="~{fragments/cena :: cena('questionario', 'Seu Benê pensando, com um celular, um balão de conversa e um globo em volta')}"/>
+    <div class="cena-conteudo">
     <div class="wizard-progress mb-2"><div style="width: 50%"></div></div>
     <p class="text-center text-muted mb-1">Passo 2 de 4</p>
     <p class="text-center text-muted mb-3"
@@ -35,6 +37,7 @@
             </button>
         </div>
     </form>
+    </div>
 </main>
 <th:block th:replace="~{fragments/scripts :: bootstrap-js}"></th:block>
 </body>

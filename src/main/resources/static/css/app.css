@@ -121,19 +121,6 @@ h1, h2, h3, h4, .card-title {
     margin-right: auto;
 }
 
-/* ---- Selo circular de ícone (telas de destaque) ---- */
-.icon-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 6rem;
-    height: 6rem;
-    border-radius: 50%;
-    background-color: var(--brand-tint);
-    color: var(--brand-primary);
-    font-size: 2.5rem;
-}
-
 /* ---- Barra de progresso do wizard (participante) ---- */
 .wizard-progress {
     height: 8px;
@@ -159,4 +146,84 @@ h1, h2, h3, h4, .card-title {
     align-items: center;
     justify-content: center;
     font-size: 1.4rem;
+}
+
+/* ---- Telas com o Seu Benê ---- */
+.app-abertura {
+    max-width: 860px;
+    min-height: 100vh;
+}
+
+.abertura-imagem {
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 1.2rem;
+}
+
+.cena {
+    max-width: 640px;
+}
+
+.cena-imagem {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 1.2rem;
+    margin-bottom: 1.25rem;
+}
+
+.temas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.tema {
+    padding: 0;
+    overflow: hidden;
+    background-color: #fff;
+    border-width: 2px;
+}
+
+.tema img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    object-position: center 18%;
+}
+
+.tema span {
+    display: block;
+    padding: .7rem .4rem;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .cena {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        max-width: 1040px;
+        min-height: 100vh;
+    }
+
+    .cena-imagem {
+        height: auto;
+        margin-bottom: 0;
+    }
+
+    .temas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tema img {
+        height: 165px;
+    }
 }

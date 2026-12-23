@@ -5,11 +5,9 @@
     <title>Resultado do Quiz - Inclusão Digital</title>
 </head>
 <body>
-<main class="container app-narrow d-flex flex-column justify-content-center align-items-center text-center"
-      style="min-height: 100vh;">
-    <span class="icon-badge mb-4">
-        <i class="bi bi-trophy" aria-hidden="true"></i>
-    </span>
+<main class="container cena py-4">
+    <img th:replace="~{fragments/cena :: cena('resultado', 'Seu Benê comemora com os braços para cima, ao lado de um troféu')}"/>
+    <div class="cena-conteudo text-center">
     <h1 class="mb-3 fs-2">Parabéns por participar!</h1>
     <p class="fs-3 mb-4" th:text="'Você acertou ' + ${score} + ' de ' + ${total} + ' perguntas'"></p>
     <p class="fs-4 mb-4">
@@ -18,6 +16,7 @@
     <a th:href="@{/oficina/quiz/concluir}" class="btn btn-primary btn-lg px-5 py-3 fs-3">
         Concluir <i class="bi bi-check-circle" aria-hidden="true"></i>
     </a>
+    </div>
 </main>
 <th:block th:replace="~{fragments/scripts :: bootstrap-js}"></th:block>
 </body>

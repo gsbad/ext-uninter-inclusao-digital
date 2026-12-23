@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Imagem do Seu Benê ao lado do conteúdo (no celular, acima dele). -->
+<img th:fragment="cena(arquivo, descricao)" class="cena-imagem"
+     th:src="@{/img/bene/{a}.webp(a=${arquivo})}" th:alt="${descricao}" width="588" height="1000"/>
+</body>
+</html>
