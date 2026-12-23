@@ -69,6 +69,8 @@ Composição simples, um único assunto, fácil de entender em um segundo. Palet
 
 ## 14. Vídeo de abertura (Google Flow)
 
+> Descartado em 2026-12-23: a abertura fica só com a imagem. O prompt permanece como registro.
+
 Três trechos de cerca de 8 segundos. No trecho 1, use `boas-vindas.png` como primeiro quadro. Nos trechos 2 e 3, use o
 último quadro do trecho anterior como primeiro quadro.
 
