@@ -34,8 +34,8 @@ O sistema tem dois públicos com necessidades de UX radicalmente diferentes:
 | Fluxo da oficina | `/oficina/**` | Idoso (participante) | Wizard linear, fontes grandes, sem menus |
 | Painel administrativo | `/admin/**` | Facilitador/organizador | Tabelas, filtros, exportação CSV |
 
-Essa separação já prepara o terreno para aplicar autenticação apenas em
-`/admin/**` no futuro (RNF07), sem precisar refatorar rotas depois.
+Essa separação permitiu aplicar autenticação apenas em `/admin/**` (RNF07),
+sem refatorar rotas.
 
 ## Decisões técnicas e justificativas
 
@@ -59,9 +59,9 @@ Essa separação já prepara o terreno para aplicar autenticação apenas em
 - **`@ControllerAdvice` global** traduz qualquer exceção não tratada em uma
   mensagem simples para o participante, evitando stack traces ou erros
   técnicos na tela do idoso (RNF06).
-- **Sem Spring Security no MVP.** A estrutura `config` fica reservada, mas
-  a dependência só é adicionada quando a autenticação for de fato
-  implementada, evitando complexidade prematura (RNF07).
+- **Login só no painel (Spring Security, desde 2026-12).** O painel mostra
+  dados pessoais, então `/admin/**` exige a credencial do facilitador, vinda
+  do ambiente. O participante continua sem senha (RNF07).
 
 ## Testes
 
