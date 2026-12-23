@@ -15,6 +15,8 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
@@ -61,7 +63,7 @@ class ParticipantFlowIT {
         MockHttpSession session = new MockHttpSession();
 
         mockMvc.perform(post("/oficina/cadastro")
-                        .session(session)
+                        .session(session).with(csrf())
                         .param("fullName", "Maria da Integração")
                         .param("ageRange", "SEVENTY_TO_SEVENTY_NINE"))
                 .andExpect(status().is3xxRedirection())
@@ -74,7 +76,7 @@ class ParticipantFlowIT {
             InitialQuestion question = (InitialQuestion) getResult.getModelAndView().getModel().get("question");
 
             mockMvc.perform(post("/oficina/questionario")
-                            .session(session)
+                            .session(session).with(csrf())
                             .param("questionId", String.valueOf(question.getId()))
                             .param("optionId", String.valueOf(question.getOptions().get(0).getId())))
                     .andExpect(status().is3xxRedirection());
@@ -95,7 +97,7 @@ class ParticipantFlowIT {
             QuizQuestion question = (QuizQuestion) getResult.getModelAndView().getModel().get("question");
 
             mockMvc.perform(post("/oficina/quiz")
-                            .session(session)
+                            .session(session).with(csrf())
                             .param("questionId", String.valueOf(question.getId()))
                             .param("optionId", String.valueOf(question.getOptions().get(0).getId())))
                     .andExpect(status().is3xxRedirection());
@@ -107,7 +109,7 @@ class ParticipantFlowIT {
                 .andReturn();
         assertThat(resultView.getModelAndView().getModel().get("total")).isEqualTo(5);
 
-        mockMvc.perform(get("/admin/dashboard"))
+        mockMvc.perform(get("/admin/dashboard").with(user("facilitador")))
                 .andExpect(status().isOk())
                 .andExpect(view().name("admin/dashboard"));
     }

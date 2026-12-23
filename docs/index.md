@@ -12,5 +12,5 @@ funcionalidades e como rodar, veja o
 - [Casos de Uso](04-casos-de-uso.md)
 - [Wireframes](05-wireframes.md) — baixa fidelidade
 - [Resumo Técnico](06-resumo-tecnico.md) — documento de apoio à Atividade Extensionista
-- [Deploy no Render](07-deploy-render.md)
+- [Deploy na OCI](07-deploy-oci.md)
 - [Tecnologias Utilizadas](08-resumo-tecnologias-relatorio.md)

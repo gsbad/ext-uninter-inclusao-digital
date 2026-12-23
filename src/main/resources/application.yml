@@ -19,4 +19,13 @@ spring:
     cache: false
 
 server:
-  port: ${PORT:${SERVER_PORT:8080}}
+  port: ${SERVER_PORT:8080}
+  servlet:
+    # Vazio em desenvolvimento; na OCI a aplicação vive sob um prefixo do domínio.
+    context-path: ${CONTEXT_PATH:}
+
+oficina:
+  admin:
+    user: ${ADMIN_USER:facilitador}
+    # Só para desenvolvimento local. O perfil prod não tem valor padrão.
+    password: ${ADMIN_PASSWORD:oficina-local}
