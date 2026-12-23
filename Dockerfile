@@ -23,6 +23,6 @@ EXPOSE 8080
 # container para o heap, sem deixar margem para metaspace/threads/
 # buffers diretos. -XX:+UseSerialGC troca o coletor padrão (G1, que usa
 # múltiplas threads) por um single-thread, mais adequado a ambientes com
-# CPU bem limitada (ex.: plano free do Render, 0.1 vCPU) do que a
+# CPU bem limitada (ex.: a VM Always Free da OCI) do que a
 # concorrência do G1 competindo pela pouca CPU disponível.
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70.0", "-XX:+UseSerialGC", "-jar", "app.jar"]

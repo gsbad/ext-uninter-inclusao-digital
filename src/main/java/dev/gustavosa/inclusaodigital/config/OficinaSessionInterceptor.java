@@ -19,7 +19,7 @@ public class OficinaSessionInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("participantId") == null) {
-            response.sendRedirect("/oficina/cadastro");
+            response.sendRedirect(request.getContextPath() + "/oficina/cadastro");
             return false;
         }
         return true;

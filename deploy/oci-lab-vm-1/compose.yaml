@@ -1,0 +1,45 @@
+# inclusao-digital na oci-lab-vm-1 (E2.1.Micro, 1 GB, dividida com o
+# dungeon-quest-3d): por isso os limites de memória em tudo.
+# Público em https://gustavosa.dev/lab/inclusao-digital/ via Load Balancer
+# (TLS lá) -> Caddy da VM -> 127.0.0.1:8091. Publicação: sh/deploy-oci.sh.
+name: inclusao-digital
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: inclusao-digital-db
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=20"]
+    environment:
+      POSTGRES_DB: inclusao_digital
+      POSTGRES_USER: inclusao_digital
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inclusao_digital"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    mem_limit: 128m
+    restart: unless-stopped
+
+  app:
+    image: inclusao-digital:${IMAGE_TAG:?defina IMAGE_TAG}
+    container_name: inclusao-digital-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONTEXT_PATH: /lab/inclusao-digital
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?defina ADMIN_PASSWORD}
+      JAVA_TOOL_OPTIONS: -Xmx160m -Xss512k -XX:MaxMetaspaceSize=140m -XX:ReservedCodeCacheSize=48m -XX:TieredStopAtLevel=1
+    ports:
+      - "127.0.0.1:8091:8080"
+    mem_limit: 400m
+    restart: unless-stopped
+
+volumes:
+  db-data:

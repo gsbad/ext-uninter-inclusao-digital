@@ -49,7 +49,7 @@ não há entidade "Oficina/Turma" nem rastreamento de múltiplas edições no MV
 
 ## Fora de escopo do MVP
 
-- Autenticação/login (apenas a estrutura é preparada).
+- Login de participantes. (O painel do facilitador passou a exigir login em 2026-12.)
 - Múltiplas oficinas/turmas com histórico comparativo.
 - Edição de conteúdo educativo via interface administrativa.
 - Aplicativo mobile nativo.

@@ -14,7 +14,7 @@
     <p class="fs-4 mb-3" th:each="paragraph : ${topic.paragraphs}" th:text="${paragraph}"></p>
 
     <div class="text-center mt-4">
-        <a href="/oficina/materiais" class="btn btn-outline-primary btn-lg px-5 py-3 fs-4">
+        <a th:href="@{/oficina/materiais}" class="btn btn-outline-primary btn-lg px-5 py-3 fs-4">
             <i class="bi bi-arrow-left-circle me-2" aria-hidden="true"></i>Voltar aos temas
         </a>
     </div>

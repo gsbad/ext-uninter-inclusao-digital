@@ -1,24 +1,29 @@
-# Perfil de produção, ativado via SPRING_PROFILES_ACTIVE=prod (usado no
-# deploy no Render). Sobrescreve apenas o que realmente difere do
-# ambiente de desenvolvimento local — o restante herda application.yml.
+# Perfil de produção (SPRING_PROFILES_ACTIVE=prod), usado na OCI.
+# Só o que difere do desenvolvimento local; o resto vem de application.yml.
 spring:
   thymeleaf:
-    # Em dev, cache=false recarrega os templates a cada requisição (útil
-    # para editar HTML sem reiniciar). Em produção, isso só desperdiça
-    # CPU recompilando o mesmo template repetidamente.
     cache: true
 
   datasource:
-    # O Postgres do Render aceita/exige SSL; o Postgres local do
-    # docker-compose.yml não tem SSL configurado, por isso esse parâmetro
-    # só entra aqui, nunca no application.yml base.
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require
+    hikari:
+      # VM de 1 GB: uma oficina não precisa de mais conexões que isto.
+      maximum-pool-size: 5
 
 server:
+  # O TLS termina no Load Balancer; o Caddy informa o protocolo original.
+  forward-headers-strategy: native
+  servlet:
+    session:
+      timeout: 2h
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
   tomcat:
     threads:
-      # O plano free do Render tem só 0.1 vCPU: 200 threads (padrão) nunca
-      # seriam usadas e cada uma reserva memória de pilha, num container
-      # de apenas 512 MB de RAM.
-      max: 50
-      min-spare: 5
+      max: 20
+      min-spare: 2
+
+oficina:
+  admin:
+    password: ${ADMIN_PASSWORD}

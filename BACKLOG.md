@@ -100,5 +100,6 @@
 - [x] Melhorar README
 - [ ] Adicionar GIF demonstrativo (aguarda gravação pelo usuário)
 - [x] Publicar no GitHub (`github.com/gsbad/ext-uninter-inclusao-digital`)
-- [x] Implantar com Docker (Render, plano free — `docker build` a partir do `Dockerfile` do repositório)
-- [x] Disponibilizar publicamente (Render, `https://inclusao-digital.onrender.com` — substitui `gustavosa.dev`, que o usuário decidiu não adquirir por ora)
+- [x] Implantar com Docker (Render até 2026-12; OCI desde então, ver `docs/07-deploy-oci.md`)
+- [x] Disponibilizar publicamente (`https://gustavosa.dev/lab/inclusao-digital/`)
+- [x] Exigir login no painel do facilitador
