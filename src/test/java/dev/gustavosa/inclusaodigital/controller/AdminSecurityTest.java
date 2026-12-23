@@ -71,8 +71,8 @@ class AdminSecurityTest {
 
     @Test
     void deveManterOInicioAbertoComLinksSobOPrefixo() throws Exception {
-        mockMvc.perform(get("/lab/inclusao-digital/").contextPath("/lab/inclusao-digital"))
+        mockMvc.perform(get("/uninter/atvext2-inclusao-digital/").contextPath("/uninter/atvext2-inclusao-digital"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("href=\"/lab/inclusao-digital/oficina/cadastro\"")));
+                .andExpect(content().string(containsString("href=\"/uninter/atvext2-inclusao-digital/oficina/cadastro\"")));
     }
 }

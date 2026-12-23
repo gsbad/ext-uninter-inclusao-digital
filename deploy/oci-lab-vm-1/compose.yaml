@@ -1,6 +1,6 @@
 # inclusao-digital na oci-lab-vm-1 (E2.1.Micro, 1 GB, dividida com o
 # dungeon-quest-3d): por isso os limites de memória em tudo.
-# Público em https://gustavosa.dev/lab/inclusao-digital/ via Load Balancer
+# Público em https://gustavosa.dev/uninter/atvext2-inclusao-digital/ via Load Balancer
 # (TLS lá) -> Caddy da VM -> 127.0.0.1:8091. Publicação: sh/deploy-oci.sh.
 name: inclusao-digital
 
@@ -31,7 +31,7 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: prod
-      CONTEXT_PATH: /lab/inclusao-digital
+      CONTEXT_PATH: /uninter/atvext2-inclusao-digital
       DB_HOST: db
       DB_PASSWORD: ${DB_PASSWORD}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?defina ADMIN_PASSWORD}

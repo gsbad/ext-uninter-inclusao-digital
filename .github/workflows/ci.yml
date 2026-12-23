@@ -36,7 +36,7 @@ jobs:
           ADMIN_PASSWORD: ci-${{ github.run_id }}
         run: |
           docker compose -f deploy/oci-lab-vm-1/compose.yaml up -d
-          base=http://127.0.0.1:8091/lab/inclusao-digital
+          base=http://127.0.0.1:8091/uninter/atvext2-inclusao-digital
           for i in $(seq 45); do curl -fs -o /dev/null $base/ && break; sleep 2; done
           curl -fs $base/ | grep -q 'Bem-vindo'
           test "$(curl -s -o /dev/null -w '%{http_code}' $base/admin/dashboard)" = 302

@@ -101,5 +101,5 @@
 - [ ] Adicionar GIF demonstrativo (aguarda gravação pelo usuário)
 - [x] Publicar no GitHub (`github.com/gsbad/ext-uninter-inclusao-digital`)
 - [x] Implantar com Docker (Render até 2026-12; OCI desde então, ver `docs/07-deploy-oci.md`)
-- [x] Disponibilizar publicamente (`https://gustavosa.dev/lab/inclusao-digital/`)
+- [x] Disponibilizar publicamente (`https://gustavosa.dev/uninter/atvext2-inclusao-digital/`)
 - [x] Exigir login no painel do facilitador
