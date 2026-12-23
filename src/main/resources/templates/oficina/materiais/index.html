@@ -5,16 +5,16 @@
     <title>Materiais Educativos - Inclusão Digital</title>
 </head>
 <body>
-<main class="container app-narrow py-4">
+<main class="container app-abertura py-4">
     <div class="wizard-progress mb-2"><div style="width: 75%"></div></div>
     <p class="text-center text-muted mb-4">Passo 3 de 4</p>
     <h1 class="text-center mb-4 fs-2">Vamos aprender um pouco?</h1>
 
-    <div class="d-flex flex-column gap-3 mb-4">
+    <div class="temas mb-4">
         <a th:each="topic : ${topics}" th:href="@{'/oficina/materiais/' + ${topic.slug}}"
-           class="btn btn-outline-primary btn-lg fs-3 py-3 text-start">
-            <i th:class="'bi ' + ${topic.iconClass} + ' me-2'" aria-hidden="true"></i>
-            <span th:text="${topic.title}"></span>
+           class="btn btn-outline-primary tema">
+            <img th:src="@{/img/bene/{s}.webp(s=${topic.slug})}" alt="" width="588" height="1000"/>
+            <span class="fs-4" th:text="${topic.title}"></span>
         </a>
     </div>
 

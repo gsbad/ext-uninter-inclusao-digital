@@ -7,6 +7,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -38,5 +39,13 @@ class MaterialControllerTest {
         mockMvc.perform(get("/oficina/materiais/tema-inexistente").sessionAttr("participantId", 1L))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/oficina/materiais"));
+    }
+
+    @Test
+    void cadaTemaDeveTerImagem() {
+        for (MaterialTopic topic : MaterialTopic.values()) {
+            String path = "/static/img/bene/" + topic.getSlug() + ".webp";
+            assertThat(getClass().getResource(path)).as(path).isNotNull();
+        }
     }
 }
